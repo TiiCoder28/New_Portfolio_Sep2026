@@ -18,7 +18,7 @@ export const projects = [
   },
   {
     slug:'betbetter', number:'02', name:'BetBetter', category:'Sports analytics · Data applications', year:'2026',
-    logo:'/images/betbetter/logo.png', logoAlt:'BetBetter logo — smarter predictions, better decisions',
+    
     live:'https://bet-better-rho.vercel.app/dashboard',
     summary:'A sports analytics interface presenting market information, probability estimates, revisions and uncertainty in one reviewable experience.',
     role:'Full-stack developer', stack:['FastAPI','PostgreSQL','AWS EC2','Data visualisation'],
@@ -28,7 +28,6 @@ export const projects = [
       {src:'/images/betbetter/model-review.webp',alt:'BetBetter probability review showing confidence and risk indicators',caption:'Model review screen communicating evidence quality and uncertainty.'},
       {src:'/images/betbetter/odds-movement.webp',alt:'BetBetter graph of observed odds changes',caption:'Historical price movement by market and selection.'},
       {src:'/images/betbetter/history-empty.webp',alt:'Empty odds history state on a fixture page',caption:'The interface also accounts for unavailable data.'},
-      {src:'/images/betbetter/privacy-memory.webp',alt:'Privacy request queue and candidate memory review',caption:'Operational review screens for privacy requests and proposed agent memories.'}
     ],
     problem:'Raw sports market information and changing prices can be difficult to interpret without transparent assumptions, history and uncertainty indicators.',
     approach:'Present market quotes alongside derived probability views, track revisions and distinguish missing data from meaningful results.',
@@ -57,4 +56,5 @@ export const projects = [
     featured:false,confidentiality:'Client project: only approved or anonymised visuals will be published.'
   }
 ]
+projects.push({slug:'smartcart',number:'05',name:'SmartCart SA',category:'Applied AI · Consumer tools',year:'2026',summary:'A grocery savings assistant in development, designed to compare retailer prices and help shoppers plan around a budget.',role:'Developer / project lead',stack:['System design','AI recommendations','Data processing'],problem:'Comparing grocery prices across retailers can be time-consuming.',approach:'Design a shopping-list and budget-based comparison workflow for South African consumers.',implementation:'Solution design and development in progress; live retailer integrations and current implementation require verification.',learnings:'Accurate and current price data is central to useful recommendations.',featured:true})
 export const getProject = slug => projects.find(p => p.slug === slug)

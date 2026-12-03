@@ -1,20 +1,3 @@
-<template>
-  <RouterLink class="project-tile" :to="'/work/'+project.slug">
-    <div class="tile-image">
-      <img v-if="project.image" :src="project.image" :alt="project.imageAlt || ('Screenshot of ' + project.name)" loading="lazy" />
-      <span v-else class="image-awaiting">PROJECT / {{ project.number }}<small>Visual case study</small></span>
-      <span class="tile-arrow" aria-hidden="true">↗</span>
-    </div>
-    <div class="tile-meta"><span>{{ project.category }}</span><span>{{ project.year }}</span></div>
-    <h3>{{ project.name }}</h3><p>{{ project.summary }}</p>
-  </RouterLink>
-</template>
-
-<script setup>
-import { RouterLink } from 'vue-router'
-defineProps({ project: { type: Object, required: true } })
-</script>
-
-<style scoped>
-.tile-image img { object-fit: cover; object-position: top center; }
-</style>
+<template><RouterLink class="project-tile" :to="'/work/'+project.slug"><div class="tile-image"><img v-if="project.image&&!failed" :src="project.image" :alt="project.imageAlt || project.name" loading="lazy" @error="failed=true"/><div v-else class="typographic-cover" :class="project.slug"><span>{{project.number}} / {{project.category}}</span><strong>{{project.name}}</strong><small>{{project.slug==='smartcart'?'IN DEVELOPMENT':'PROJECT CASE STUDY'}}</small></div><span class="tile-arrow" aria-hidden="true">↗</span></div><div class="tile-meta"><span>{{project.category}}</span><span>{{project.year}}</span></div><h3>{{project.name}}</h3><p>{{project.summary}}</p></RouterLink></template>
+<script setup>import {ref} from 'vue';import {RouterLink} from 'vue-router';defineProps({project:{type:Object,required:true}});const failed=ref(false)</script>
+<style scoped>.tile-image img{object-position:top center}.typographic-cover{width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,4vw,45px);background:#30382c;color:#dce9ce}.typographic-cover.spendsharp{background:#26343d;color:#d2e5ee}.typographic-cover.smartcart{background:#c8dbab;color:#222a1c}.typographic-cover strong{font-size:clamp(35px,6vw,75px);line-height:1;letter-spacing:-.07em;font-weight:500}.typographic-cover small,.typographic-cover span{font-size:10px;letter-spacing:.12em;text-transform:uppercase}</style>
