@@ -1,11 +1,4 @@
-<template>
-<div class="wrap page-top contact"><div class="eyebrow">CONNECT / COLLABORATE</div><h1 class="page-title">Let's talk<span class="dot">.</span></h1><p class="page-intro">Interested in collaborating, working together or discussing an engineering opportunity? I'd love to hear about it.</p><a class="contact-email" href="mailto:tiisoh1998@gmail.com">tiisoh1998@gmail.com ↗</a><div class="contact-links"><a href="https://github.com/TiiCoder28" target="_blank" rel="noopener noreferrer">GitHub ↗</a> · <a href="https://www.linkedin.com/in/tiisetso-khumalo-605725236" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></div>
-</template>
-
-<script setup>
-// Static page. Behaviour will be added as features are implemented.
-</script>
-
-<style scoped>
-/* Component-specific styles live here; shared design tokens and utilities are in Tailwind. */
-</style>
+<template><div class="wrap page-top contact"><div class="eyebrow">CONNECT / COLLABORATE</div><h1 class="page-title">Let's talk<span class="dot">.</span></h1><p class="page-intro">Interested in collaborating, working together or discussing an engineering opportunity? I'd love to hear about it.</p><div class="contact-grid"><a v-for="item in links" :key="item.name" :href="item.url" class="contact-card" :target="item.name==='Email'?undefined:'_blank'" rel="noopener noreferrer"><span class="contact-icon"><UiIcon :name="item.icon"/></span><span><strong>{{item.name}}</strong><small>{{item.detail}}</small></span><UiIcon name="arrow"/></a></div><div class="contact-footer"><UiIcon name="orbit"/> Johannesburg, South Africa</div></div></template><script setup>
+import UiIcon from '../components/UiIcon.vue'
+const links=[{name:'Email',icon:'mail',detail:'tiisoh1998@gmail.com',url:'mailto:tiisoh1998@gmail.com'},{name:'GitHub',icon:'github',detail:'TiiCoder28',url:'https://github.com/TiiCoder28'},{name:'LinkedIn',icon:'linkedin',detail:'Tiisetso Khumalo',url:'https://www.linkedin.com/in/tiisetso-khumalo-605725236'}]
+</script><style scoped>.contact{min-height:65vh}.contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.contact-card{display:flex;align-items:center;gap:14px;padding:22px 16px;background:linear-gradient(135deg,#1b2b3a,#141b28);border:1px solid var(--line);border-radius:12px;font-size:var(--body);transition:transform .25s,border-color .25s,box-shadow .25s}.contact-card:hover{transform:translateY(-4px);border-color:var(--cyan);box-shadow:0 12px 30px #0005}.contact-icon{color:var(--cyan);flex:none}.contact-card>span:nth-child(2){min-width:0;flex:1}.contact-card strong,.contact-card small{display:block;font-size:inherit;font-weight:400;overflow-wrap:anywhere}.contact-card small{color:var(--muted);margin-top:6px}.contact-card>svg{flex:none;width:17px;color:var(--sage)}.contact-footer{display:flex;gap:12px;align-items:center;margin-top:45px;color:var(--muted)}@media(max-width:920px){.contact-grid{grid-template-columns:1fr}}</style>
