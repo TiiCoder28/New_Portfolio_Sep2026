@@ -2,7 +2,7 @@ name: Frontend CI
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, portfolio-redesign]
 permissions:
   contents: read
 jobs:
@@ -20,6 +20,11 @@ jobs:
           node-version: '22'
       - name: Install dependencies and regenerate compatible lockfile
         run: npm install
+      - name: Validate required public assets
+        run: |
+          test -f public/images/portrait.jpg
+          test -f public/images/betbetter/hero.webp
+          test -f public/images/contentforge/hero.webp
       - name: Build portfolio
         run: npm run build
       - name: Save generated lockfile for review
